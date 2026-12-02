@@ -45,18 +45,22 @@ document.getElementById('snd').addEventListener('click', () => {
 //   trailer.local.mp4 — your own full-length video (git-ignored, only on your machine)
 //   trailer.mp4       — the short clip that ships with the repo
 // Swap in any MP4 you like; it's cover-fitted to the screen, so any aspect ratio works.
-const VIDEO_SOURCES = ['assets/trailer.local.mp4', 'assets/trailer.mp4'];
+//   VITE_TRAILER_URL  — optional full video hosted outside git (e.g. Vercel Blob), set as an env var at build time
+const VIDEO_SOURCES = [import.meta.env.VITE_TRAILER_URL, 'assets/trailer.local.mp4', 'assets/trailer.mp4'].filter(Boolean);
 
 // Resolves with a ready <video>, or null if the file is missing or can't be decoded
 function tryVideo(path) {
   return new Promise(resolve => {
     const v = document.createElement('video');
     Object.assign(v, { muted:true, loop:true, playsInline:true, autoplay:true, preload:'auto' });
+    const remote = /^https?:\/\//.test(path);
+    // remote video is drawn into a WebGL texture, so it must be fetched with CORS
+    if (remote) v.crossOrigin = 'anonymous';
     const done = ok => { clearTimeout(t); resolve(ok ? v : null); };
     const t = setTimeout(() => done(false), 8000);
     v.addEventListener('loadeddata', () => done(true), { once:true });
     v.addEventListener('error', () => done(false), { once:true });
-    v.src = `${import.meta.env.BASE_URL}${path}`;
+    v.src = remote ? path : `${import.meta.env.BASE_URL}${path}`;
   });
 }
 

@@ -3,6 +3,7 @@ dist/
 .DS_Store
 *.log
 .env*
+!.env.example
 .vite/
 
 # Full-length local video (never committed). The repo ships a short clip as public/assets/trailer.mp4

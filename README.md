@@ -43,6 +43,14 @@ The cinema screen plays whatever video you give it. Any MP4 works, at any aspect
 
 To watch something longer locally, drop an MP4 into `public/assets/` named `trailer.local.mp4` and refresh. It never gets pushed to GitHub. To change what the live demo shows, replace `trailer.mp4` with a short clip you have the rights to.
 
+### Full video on a deployed site (without committing it)
+
+1. Upload the video somewhere that serves a direct MP4 link with CORS, for example **Vercel → Storage → Blob → Upload**, then copy the file's URL.
+2. In your hosting project, add an environment variable `VITE_TRAILER_URL` set to that URL (Vercel: **Settings → Environment Variables**).
+3. Redeploy. The site streams the full video, the repo still contains only the short clip, and if that URL ever goes away the site falls back to the clip automatically.
+
+See `.env.example`.
+
 Browsers only autoplay muted video, so use the speaker button (top right) to turn the sound on.
 
 ## Project structure
