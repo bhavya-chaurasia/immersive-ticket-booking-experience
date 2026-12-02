@@ -2,7 +2,7 @@
 
 A cinema seat-booking prototype where you can **see the view from your seat before you pay**. Pick seats on a familiar seat map and a live 3D cinema hall flies the camera to that exact seat, with the trailer playing on the screen.
 
-**Live demo:** https://bhavya-chaurasia.github.io/immersive-ticket-booking-experience/
+**Live demo:** https://immersive-ticket-booking-experience.vercel.app/
 
 <!-- Add a screenshot or GIF here, e.g. ![Seat preview](public/social-preview.jpg) -->
 
