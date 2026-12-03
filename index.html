@@ -13,6 +13,14 @@
 <meta property="og:image" content="./social-preview.jpg" />
 <meta name="twitter:card" content="summary_large_image" /> -->
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<!-- Critical styles, applied before any script loads: the DOOM AWAITS loader covers the screen
+     from the first paint, and the rest of the page stays hidden until the full stylesheet is in. -->
+<style>
+  html,body{margin:0;background:#000;color:#eef3f0}
+  #load{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .9s}
+  #load div{font-family:Cinzel,'Trajan Pro',Georgia,serif;font-size:13px;letter-spacing:.5em;color:#6b716d}
+  body:not(.styled) > :not(#load){visibility:hidden}
+</style>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -69,7 +77,6 @@
     <div class="stepper ia" id="stepB"></div>
   </div>
   <div class="look" id="look">Drag to look around</div>
-  <div class="rotate">↻ Rotate phone for the full-screen view</div>
   <div class="pvbot ia">
     <div id="ups2"></div>
     <div class="stripwrap">

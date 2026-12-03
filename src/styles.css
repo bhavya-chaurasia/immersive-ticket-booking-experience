@@ -60,7 +60,8 @@ body.preview #panel{transform:translateX(calc(-100% - 40px));opacity:0;pointer-e
 .s.t:hover{border-color:rgba(255,255,255,.3)}
 .s:not(.t):hover{border-color:#fff}
 .s.h{border-color:#fff;background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.s.sel{background:var(--acc);border-color:#5fb88d;color:#04140c;transform:translateY(-1px)}
+/* selected seats: Doom's mask as the fill, framed in Doom green; the number is in the aria-label */
+.s.sel{background:#0c1a12 url(/assets/seat-fill.png) center/cover no-repeat;border-color:var(--acc);color:transparent;transform:translateY(-1px)}
 .s.sel:after{background:var(--acc)}
 .s.best:not(.t):not(.sel){border-color:#d9dedb;background:rgba(217,222,219,.12);}
 .s.best:not(.t):not(.sel):after{background:rgba(200,215,207,.45)}
@@ -76,6 +77,8 @@ body.preview #panel{transform:translateX(calc(-100% - 40px));opacity:0;pointer-e
 #mini{position:absolute;right:14px;width:76px;border-radius:10px;background:rgba(8,8,10,.82);border:1px solid rgba(255,255,255,.12);
   backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.5);padding:5px;z-index:4;opacity:0;pointer-events:none;transition:opacity .25s;touch-action:none}
 #mini.on{opacity:1;pointer-events:auto}
+/* mini-map is a phone aid only: hidden on laptops */
+@media (min-width:861px){ #mini,#mini.on{display:none} }
 #miniC{display:block;width:100%}
 #miniV{position:absolute;left:3px;right:3px;border:1.5px solid #fff;border-radius:4px;background:rgba(255,255,255,.08);pointer-events:none;transition:top .08s,height .08s}
 .legend{display:flex;gap:16px;justify-content:center;font-size:11px;color:var(--mute);padding:14px 0 6px}
@@ -219,7 +222,7 @@ body.preview .hint{opacity:0}
 .rowtag b{color:#fff;font-weight:600;margin-right:4px}
 .strip .s{width:22px;height:22px;font-size:10px;background:rgba(20,20,24,.5);backdrop-filter:blur(6px)}
 .strip .s.t{background:rgba(10,10,12,.55);border-color:rgba(255,255,255,.18)}
-.strip .s.sel{background:var(--acc)}
+.strip .s.sel{background:#0c1a12 url(/assets/seat-fill.png) center/cover no-repeat;color:transparent}
 .strip .rl{color:rgba(255,255,255,.7)}
 .pvbot .sum{color:#fff;text-shadow:0 1px 8px #000}
 .look{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.4);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px);transition:opacity .6s;opacity:0}
@@ -266,7 +269,8 @@ body.preview .look.show{opacity:1}
   #grab:before{content:"";display:block;margin:0 auto;width:40px;height:5px;border-radius:5px;background:rgba(255,255,255,.22)}
   .ph{padding:4px 16px 12px}
   .ttl h1{font-size:16px}
-  .back{display:none}
+  .back{width:30px;height:30px;flex:0 0 auto}
+  .back svg{width:14px;height:14px}
   .chips{margin-top:12px}
   .date{width:46px;padding:6px 0;border-radius:12px}
   .date b{font-size:15px}
@@ -317,11 +321,8 @@ body.preview .look.show{opacity:1}
   .rowarrows button{width:22px;height:22px}
   .rowtag{font-size:10px;top:-16px}
   .strip .s.rec{width:calc(var(--sz) * 1.33)}
-  .rotate{display:block!important}
 }
 @media (max-width:860px) and (orientation:landscape){
   #panel{top:0!important;left:auto;width:min(420px,52vw);border-radius:0;border-left:1px solid var(--line)}
   #grab{display:none}
 }
-.rotate{display:none;position:absolute;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:11px;color:rgba(255,255,255,.6);background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap}
-@media (orientation:landscape){.rotate{display:none!important}}
