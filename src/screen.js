@@ -58,9 +58,18 @@ function tryVideo(path) {
     if (remote) v.crossOrigin = 'anonymous';
     const done = ok => { clearTimeout(t); resolve(ok ? v : null); };
     const t = setTimeout(() => done(false), 8000);
-    v.addEventListener('loadeddata', () => done(true), { once:true });
+    // videoWidth stays 0 when the browser can read the file but not decode its picture (e.g. VP9 on iPhone)
+    v.addEventListener('loadeddata', () => done(v.videoWidth > 0), { once:true });
     v.addEventListener('error', () => done(false), { once:true });
     v.src = remote ? path : `${import.meta.env.BASE_URL}${path}`;
+  });
+}
+
+// Confirms real picture frames are being decoded (audio-only playback would leave the screen blank)
+function showsFrames(v) {
+  return new Promise(resolve => {
+    const t = setTimeout(() => resolve(v.videoWidth > 0 && v.readyState >= 2 && v.currentTime > 0), 2500);
+    if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(() => { clearTimeout(t); resolve(true); });
   });
 }
 
@@ -69,7 +78,9 @@ export async function loadTrailer() {
   for (const path of VIDEO_SOURCES) {
     const v = await tryVideo(path);
     if (!v) continue;
-    try { await v.play(); video = v; return; } catch (e) { /* autoplay blocked or decode issue: try the next one */ }
+    try { await v.play(); } catch (e) { continue; } // autoplay blocked: try the next one
+    if (await showsFrames(v)) { video = v; return; }
+    v.pause(); v.removeAttribute('src'); v.load();     // plays but never paints a picture: drop it
   }
   const url = `${import.meta.env.BASE_URL}assets/doom.gif`;
   try {
