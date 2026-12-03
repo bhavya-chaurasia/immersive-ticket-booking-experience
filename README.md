@@ -5,8 +5,7 @@ A cinema seat-booking prototype where you can **see the view from your seat befo
 **Live demo:** https://immersive-ticket-booking-experience.vercel.app/
 
 
-
-https://github.com/user-attachments/assets/f9972f38-1f30-45c5-b445-46ea07088be9
+<img width="800" height="450" alt="immersive-experience-preview" src="https://github.com/user-attachments/assets/cff0562b-8b24-471e-a100-360fbaff8a3d" />
 
 
 
